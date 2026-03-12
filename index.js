@@ -10,7 +10,7 @@ const products = [
     oldPrice: "$1400",
     meta: "Мин. заказ: 1 шт • Под заказ",
     images: [
-      "https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=800&q=80",
+      "https://drive.google.com/file/d/1WsedjYvo2Ttnfqh04hTtAKop4Ffdmh5j/view?usp=drive_link",
       "https://images.unsplash.com/photo-1581092918484-8313b2a6d74d?auto=format&fit=crop&w=800&q=80",
       "https://images.unsplash.com/photo-1581092334423-fb6b8d8d60e1?auto=format&fit=crop&w=800&q=80",
       "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=800&q=80",
@@ -328,5 +328,6 @@ if (firstCategory) {
   firstCategory.classList.add("active");
 }
 renderProducts("all");
+
 
 
