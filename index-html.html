@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BS Market</title>
+  <link rel="stylesheet" href="index.css" >
+</head>
+<body>
+  <div class="app">
+    <!-- HEADER -->
+    <header class="topbar">
+      <div class="brand">BS Market</div>
+      <button class="login-btn" id="openLoginBtn">Вход</button>
+    </header>
+
+    <!-- HOME SCREEN -->
+    <main id="homeScreen" class="screen active">
+      <section class="hero">
+        <h1>Маркетплейс</h1>
+        <p>Товары всегда в 2 ряда на любом телефоне</p>
+      </section>
+   <section class="top-categories">
+  <button class="category-card active" data-category="all">
+    <span class="category-icon">🛍️</span>
+    <span class="category-label">Все</span>
+  </button>
+
+  <button class="category-card" data-category="motorcycles">
+    <span class="category-icon">🏍️</span>
+    <span class="category-label">Мотоциклы</span>
+  </button>
+
+  <button class="category-card" data-category="machines">
+    <span class="category-icon">⚙️</span>
+    <span class="category-label">Фрезерные аппараты</span>
+  </button>
+
+  <button class="category-card" data-category="doors">
+    <span class="category-icon">🚪</span>
+    <span class="category-label">Двери</span>
+  </button>
+
+  <button class="category-card" data-category="icecream">
+    <span class="category-icon">🍦</span>
+    <span class="category-label">Мороженое</span>
+  </button>
+
+  <button class="category-card special-category" id="otherRequestBtn">
+    <span class="category-icon">📦</span>
+    <span class="category-label">Хочу покупать другое</span>
+  </button>
+</section>
+
+      <section class="catalog-section">
+        <div class="section-head">
+          <h2>Товары</h2>
+        </div>
+
+        <div id="productGrid" class="product-grid"></div>
+      </section>
+    </main>
+
+    <!-- PRODUCT DETAIL SCREEN -->
+    <section id="productScreen" class="screen product-screen">
+      <div class="product-top-actions">
+        <button class="back-btn" id="backBtn">← Назад</button>
+      </div>
+
+      <div class="product-detail-card">
+        <div class="main-image-wrap">
+          <img id="detailMainImage" class="detail-main-image" src="" alt="Товар" />
+        </div>
+
+        <div id="detailThumbs" class="thumbs"></div>
+
+        <div class="detail-info">
+          <h2 id="detailTitle"></h2>
+          <div class="detail-price" id="detailPrice"></div>
+          <div class="detail-old-price" id="detailOldPrice"></div>
+          <div class="detail-meta" id="detailMeta"></div>
+
+          <h3>Характеристика</h3>
+          <ul id="detailSpecs" class="spec-list"></ul>
+
+          <button class="order-btn" id="openOrderOptionsBtn">Заказать</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOGIN MODAL -->
+    <div id="loginModal" class="modal hidden">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3>Вход</h3>
+          <button class="close-btn" id="closeLoginBtn">✕</button>
+        </div>
+
+        <input type="text" class="input" placeholder="Телефон или email" />
+        <input type="password" class="input" placeholder="Пароль" />
+        <button class="primary-btn">Войти</button>
+      </div>
+    </div>
+
+    <!-- ORDER MODAL -->
+    <div id="orderModal" class="modal hidden">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3>Выберите способ заказа</h3>
+          <button class="close-btn" id="closeOrderBtn">✕</button>
+        </div>
+
+        <p class="order-text">
+          Вы можете заказать этот товар через WhatsApp или Instagram.
+        </p>
+
+        <div class="order-actions">
+          <a id="whatsappLink" class="whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer">
+            WhatsApp
+          </a>
+
+          <a id="instagramLink" class="instagram-btn" href="#" target="_blank" rel="noopener noreferrer">
+            Instagram
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<section id="otherRequestScreen" class="screen product-screen">
+  <div class="product-top-actions">
+    <button class="back-btn" id="backFromOtherBtn">← Назад</button>
+  </div>
+
+  <div class="product-detail-card">
+    <h2 class="other-title">Хочу покупать кое-что другое</h2>
+    <p class="other-text">
+      Если вы хотите заказать товар, которого нет в каталоге, мы можем помочь
+      найти его у поставщиков и оформить заказ под ваш запрос.
+    </p>
+
+    <div class="info-box">
+      <h3>Как проходит процесс заказа</h3>
+      <ol class="steps-list">
+        <li>Вы отправляете нам фото, ссылку или название товара.</li>
+        <li>Мы ищем поставщика и уточняем цену, качество и сроки доставки.</li>
+        <li>После согласования условий принимается заказ.</li>
+        <li>Для начала работы и бронирования товара берётся залог.</li>
+        <li>После поступления товара идёт окончательный расчёт и выдача клиенту.</li>
+      </ol>
+    </div>
+
+    <div class="info-box">
+      <h3>Важные условия</h3>
+      <ul class="spec-list">
+        <li>Для заказа требуется залог на время бронирования и закупки товара.</li>
+        <li>Оптовые товары принимаются от <strong>10000 сомони</strong> и выше.</li>
+        <li>Срок доставки зависит от категории товара и поставщика.</li>
+        <li>Цена может уточняться по курсу, объёму и условиям логистики.</li>
+      </ul>
+    </div>
+
+    <label class="agree-box">
+      <input type="checkbox" id="agreeCheckbox" />
+      <span>Принимаю все условия</span>
+    </label>
+
+    <button class="order-btn disabled-btn" id="otherWhatsAppBtn" disabled>
+      Связаться в WhatsApp
+    </button>
+  </div>
+</section>
+
+
+  <script src="index.js"></script>
+</body>
+</html>
